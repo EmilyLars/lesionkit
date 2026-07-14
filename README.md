@@ -1,5 +1,6 @@
 # lesionkit
 ![CI](https://github.com/EmilyLars/lesionkit/actions/workflows/ci.yml/badge.svg)
+
 Group-level analyses for brain lesion data. Designed for pediatric and adult TBI research, works with any binary lesion masks in a common template space.
 
 Provides:
