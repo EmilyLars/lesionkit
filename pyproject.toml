@@ -1,0 +1,137 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lesionkit"
+version = "0.1.0"
+description = "Group-level analyses for brain lesion data: overlap maps, volume regressions, VLSM, TBM, and multi-site harmonization."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Emily L. Dennis", email = "emily.dennis@utah.edu" },
+]
+maintainers = [
+    { name = "Emily L. Dennis", email = "emily.dennis@utah.edu" },
+]
+keywords = [
+    "neuroimaging", "lesion", "TBI", "traumatic brain injury",
+    "VLSM", "TBM", "MRI", "brain", "ENIGMA",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+dependencies = [
+    "numpy>=1.22",
+    "nibabel>=4.0",
+    "pandas>=1.5",
+    "statsmodels>=0.13",
+    "matplotlib>=3.5",
+    "scipy>=1.9",
+]
+
+[project.optional-dependencies]
+harmonize = ["neurocombat-sklearn>=0.2"]
+notebooks = ["jupyter>=1.0", "ipywidgets>=8.0"]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4",
+    "mypy>=1.0",
+    "sphinx>=6.0",
+    "furo>=2023.0",
+    "myst-parser>=1.0",
+]
+all = ["lesionkit[harmonize,notebooks,dev]"]
+
+[project.urls]
+Homepage = "https://github.com/EmilyLars/lesionkit"
+Documentation = "https://lesionkit.readthedocs.io"
+Repository = "https://github.com/EmilyLars/lesionkit"
+Issues = "https://github.com/EmilyLars/lesionkit/issues"
+
+[project.scripts]
+lesionkit-overlap = "lesionkit.cli.overlap:main"
+lesionkit-volumes = "lesionkit.cli.volumes:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lesionkit"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/docs",
+    "/examples",
+    "/README.md",
+    "/LICENSE",
+    "/CHANGELOG.md",
+]
+
+# =============================================================================
+# Tooling configuration
+# =============================================================================
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra --strict-markers --strict-config"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "palm: marks tests that require an external PALM binary",
+]
+
+[tool.coverage.run]
+source = ["src/lesionkit"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+extend-exclude = ["docs", "examples/*.ipynb"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "SIM", # flake8-simplify
+]
+ignore = [
+    "E501",  # line-too-long — handled by formatter
+    "N803",  # argument-name-should-be-lowercase — we use `X` for design matrices
+    "N806",  # variable-name-should-be-lowercase — same
+]
+
+[tool.mypy]
+python_version = "3.9"
+strict = false
+ignore_missing_imports = true
+disallow_untyped_defs = false
+warn_unused_ignores = true
+warn_return_any = true
